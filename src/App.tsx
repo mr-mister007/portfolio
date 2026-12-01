@@ -43,14 +43,19 @@ export const App: React.FC = () => {
             onClose={() => setCommandPaletteOpen(false)}
           />
 
-          {/* Main Content Flow — Spacious Minimal Editorial Layout */}
-          <main id="main" className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-24 space-y-24 sm:space-y-32 md:space-y-36 pb-20 sm:pb-28">
+          {/* Main Content Flow */}
+          <main id="main" className="relative z-10">
+            {/* Full-Bleed Edge-to-Edge Video Hero */}
             <HeroSection />
-            <ProjectsSection />
-            <ServicesSection />
-            <AboutSection />
-            <ContactSection />
-            <Footer />
+
+            {/* Spacious Minimal Editorial Content */}
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-28 space-y-24 sm:space-y-32 md:space-y-36 pb-20 sm:pb-28">
+              <ProjectsSection />
+              <ServicesSection />
+              <AboutSection />
+              <ContactSection />
+              <Footer />
+            </div>
           </main>
         </ScrollProvider>
       </div>

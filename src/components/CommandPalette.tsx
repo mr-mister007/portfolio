@@ -259,7 +259,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
               />
               <button
                 onClick={onClose}
-                className="p-1 rounded-md text-[var(--ink-muted)] hover:text-[var(--ink)] hover:bg-[var(--ink)]/[0.08] transition-colors"
+                className="p-1 rounded-md text-[var(--ink-muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-hover)] transition-colors"
                 aria-label="Close"
               >
                 <X className="w-4 h-4" />
@@ -284,7 +284,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
                       className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left transition-all text-xs ${
                         isSelected
                           ? 'bg-[var(--ink)] text-[var(--bg)]'
-                          : 'text-[var(--ink)] hover:bg-[var(--ink)]/[0.04]'
+                          : 'text-[var(--ink)] hover:bg-[var(--surface-subtle)]'
                       }`}
                     >
                       <div className="flex items-center gap-3">
@@ -292,7 +292,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
                           className={`p-1.5 rounded-lg ${
                             isSelected
                               ? 'bg-[var(--bg)] text-[var(--ink)]'
-                              : 'bg-[var(--ink)]/[0.04] border border-[var(--border)] text-[var(--ink)]'
+                              : 'bg-[var(--surface-subtle)] border border-[var(--border)] text-[var(--ink)]'
                           }`}
                         >
                           <Icon className="w-3.5 h-3.5" />
@@ -312,7 +312,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
                       </div>
                       <span
                         className={`text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded ${
-                          isSelected ? 'bg-[var(--bg)]/[0.2] text-inherit font-semibold' : 'text-[var(--ink-muted)]'
+                          isSelected ? 'opacity-80 font-semibold' : 'text-[var(--ink-muted)]'
                         }`}
                       >
                         {cmd.category}

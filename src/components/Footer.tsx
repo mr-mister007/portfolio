@@ -17,7 +17,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Telemetry Status */}
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--border)] bg-[var(--ink)]/[0.03] text-[11px] font-mono text-[var(--ink-secondary)]">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] text-[11px] font-mono text-[var(--ink-secondary)]">
           <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
           <span>All systems nominal</span>
         </div>
