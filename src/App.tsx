@@ -1,20 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
-import ProjectsSection from './components/ProjectsSection';
-import ServicesSection from './components/ServicesSection';
 import AboutSection from './components/AboutSection';
+import ProjectsSection from './components/ProjectsSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import CommandPalette from './components/CommandPalette';
-import ScrollProgress from './components/ScrollProgress';
-import { ScrollProvider } from './contexts/ScrollContext';
-import { ThemeProvider } from './contexts/ThemeContext';
 
 export const App: React.FC = () => {
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
 
-  // Global Cmd + K / Ctrl + K shortcut
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -28,38 +23,25 @@ export const App: React.FC = () => {
   }, []);
 
   return (
-    <ThemeProvider>
-      <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)] selection:bg-[var(--accent)] selection:text-[var(--accent-ink)] transition-colors duration-200">
-        {/* Subtle Scroll Progress Indicator */}
-        <ScrollProgress />
+    <div
+      id="top"
+      className="min-h-screen bg-[#050505] text-[#fafafa] selection:bg-[#22c55e] selection:text-[#050505]"
+    >
+      <Navbar onOpenPalette={() => setCommandPaletteOpen(true)} />
 
-        <ScrollProvider>
-          {/* Minimal Fixed Header */}
-          <Navbar onOpenPalette={() => setCommandPaletteOpen(true)} />
+      <CommandPalette
+        isOpen={commandPaletteOpen}
+        onClose={() => setCommandPaletteOpen(false)}
+      />
 
-          {/* Global ⌘K Command Palette */}
-          <CommandPalette
-            isOpen={commandPaletteOpen}
-            onClose={() => setCommandPaletteOpen(false)}
-          />
-
-          {/* Main Content Flow */}
-          <main id="main" className="relative z-10">
-            {/* Full-Bleed Edge-to-Edge Video Hero */}
-            <HeroSection />
-
-            {/* Spacious Minimal Editorial Content */}
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-28 space-y-24 sm:space-y-32 md:space-y-36 pb-20 sm:pb-28">
-              <ProjectsSection />
-              <ServicesSection />
-              <AboutSection />
-              <ContactSection />
-              <Footer />
-            </div>
-          </main>
-        </ScrollProvider>
-      </div>
-    </ThemeProvider>
+      <main id="main" className="max-w-[960px] mx-auto px-4 sm:px-6 pb-8 space-y-16 sm:space-y-20">
+        <HeroSection />
+        <AboutSection />
+        <ProjectsSection />
+        <ContactSection />
+        <Footer />
+      </main>
+    </div>
   );
 };
 

@@ -2,144 +2,29 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ── Prisma Cinematic Design System Tokens ── */
+/* ── Dark Bento Portfolio Design Tokens ── */
 :root {
-  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Inter', 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Default Island Nocturne Theme (Deep Marine Abyssal & Luminous Coastal Cyan) */
-  --bg: #05080d;
-  --bg-raised: #0b111a;
-  --bg-card: #0b111a;
-  --header-bg: rgba(5, 8, 13, 0.86);
-  --surface-subtle: rgba(255, 255, 255, 0.05);
-  --surface-hover: rgba(255, 255, 255, 0.09);
-  --ink: #E2E6DC;
-  --ink-secondary: rgba(226, 230, 220, 0.76);
-  --ink-muted: rgba(226, 230, 220, 0.54);
-  --border: rgba(255, 255, 255, 0.1);
-  --border-subtle: rgba(255, 255, 255, 0.05);
-  --control-line: rgba(255, 255, 255, 0.22);
-  --card-bg: #05080d;
+  --bg: #050505;
+  --bg-card: #101012;
+  --bg-card-inset: #0a0a0b;
+  --bg-card-hover: #141417;
+  --ink: #fafafa;
+  --ink-secondary: #a1a1aa;
+  --ink-muted: #71717a;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.18);
+  --accent: #22c55e;
+  --accent-bright: #4ade80;
+  --accent-ink: #050505;
+  --accent-bg-subtle: rgba(34, 197, 94, 0.1);
+  --accent-border-subtle: rgba(34, 197, 94, 0.25);
 
-  /* Signature Prisma Ivory */
-  --ivory: #E2E6DC;
-  --ivory-dim: rgba(226, 230, 220, 0.85);
-  --ivory-muted: rgba(226, 230, 220, 0.55);
-
-  /* Oceanic Cyan / Bioluminescent Lagoon Accent */
-  --accent: #00e5ff;
-  --accent-ink: #05080d;
-  --accent-text: #38bdf8;
-  --accent-bg-subtle: rgba(0, 229, 255, 0.12);
-
-  /* Easings & Durations */
-  --dur-1: 0.4s;
-  --dur-2: 0.8s;
-  --dur-3: 1.2s;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
-/* ── Dark Theme (Island Midnight Abyssal) ── */
-:root[data-theme='dark'],
-.dark {
-  --bg: #05080d;
-  --bg-raised: #0b111a;
-  --bg-card: #0b111a;
-  --header-bg: rgba(5, 8, 13, 0.86);
-  --surface-subtle: rgba(255, 255, 255, 0.05);
-  --surface-hover: rgba(255, 255, 255, 0.09);
-  --ink: #E2E6DC;
-  --ink-secondary: rgba(226, 230, 220, 0.76);
-  --ink-muted: rgba(226, 230, 220, 0.54);
-  --border: rgba(255, 255, 255, 0.1);
-  --border-subtle: rgba(255, 255, 255, 0.05);
-  --control-line: rgba(255, 255, 255, 0.22);
-  --card-bg: #05080d;
-
-  --accent: #00e5ff;
-  --accent-ink: #05080d;
-  --accent-text: #38bdf8;
-  --accent-bg-subtle: rgba(0, 229, 255, 0.12);
-}
-
-/* ── Light Theme (Warm Architectural Alabaster & Coastal Ink) ── */
-:root[data-theme='light'],
-.light {
-  --bg: #F5F4F0;
-  --bg-raised: #FFFFFF;
-  --bg-card: #FFFFFF;
-  --header-bg: rgba(245, 244, 240, 0.9);
-  --surface-subtle: rgba(20, 23, 26, 0.045);
-  --surface-hover: rgba(20, 23, 26, 0.09);
-  --ink: #14171A;
-  --ink-secondary: #434952;
-  --ink-muted: #666E78;
-  --border: rgba(20, 23, 26, 0.11);
-  --border-subtle: rgba(20, 23, 26, 0.05);
-  --control-line: rgba(20, 23, 26, 0.25);
-  --card-bg: #FFFFFF;
-
-  --accent: #0284C7;
-  --accent-ink: #FFFFFF;
-  --accent-text: #0369A1;
-  --accent-bg-subtle: rgba(2, 132, 199, 0.1);
-}
-
-/* ── Accent Color Swatches ── */
-:root[data-accent='blue'],
-:root[data-accent='cyan'] {
-  --accent: #00e5ff;
-  --accent-ink: #05080d;
-  --accent-text: #38bdf8;
-  --accent-bg-subtle: rgba(0, 229, 255, 0.14);
-}
-:root[data-theme='light'][data-accent='blue'],
-:root[data-theme='light'][data-accent='cyan'],
-.light[data-accent='blue'],
-.light[data-accent='cyan'] {
-  --accent: #0284C7;
-  --accent-ink: #FFFFFF;
-  --accent-text: #0369A1;
-  --accent-bg-subtle: rgba(2, 132, 199, 0.1);
-}
-
-:root[data-accent='lime'],
-:root[data-accent='emerald'] {
-  --accent: #10b981;
-  --accent-ink: #05080d;
-  --accent-text: #34d399;
-  --accent-bg-subtle: rgba(16, 185, 129, 0.14);
-}
-:root[data-theme='light'][data-accent='lime'],
-:root[data-theme='light'][data-accent='emerald'],
-.light[data-accent='lime'],
-.light[data-accent='emerald'] {
-  --accent: #059669;
-  --accent-ink: #FFFFFF;
-  --accent-text: #047857;
-  --accent-bg-subtle: rgba(5, 150, 105, 0.1);
-}
-
-:root[data-accent='orange'],
-:root[data-accent='coral'] {
-  --accent: #ff6b4a;
-  --accent-ink: #ffffff;
-  --accent-text: #ff8a6f;
-  --accent-bg-subtle: rgba(255, 107, 74, 0.14);
-}
-:root[data-theme='light'][data-accent='orange'],
-:root[data-theme='light'][data-accent='coral'],
-.light[data-accent='orange'],
-.light[data-accent='coral'] {
-  --accent: #D94E28;
-  --accent-ink: #FFFFFF;
-  --accent-text: #B93E1C;
-  --accent-bg-subtle: rgba(217, 78, 40, 0.1);
-}
-
-/* ── Base Styles ── */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -150,7 +35,7 @@ html {
   font-family: var(--font-sans);
   background: var(--bg);
   color: var(--ink);
-  scroll-behavior: auto;
+  scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -162,218 +47,19 @@ body {
   min-height: 100vh;
   overflow-x: hidden;
   position: relative;
-  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* ── Architectural Viewport Framing ── */
-.frame {
-  position: relative;
-  min-height: 100vh;
-}
-
-.frame::before,
-.frame::after {
-  content: '';
-  position: fixed;
-  pointer-events: none;
-  z-index: 40;
-}
-
-/* Vertical frame border lines on left and right (hidden on mobile for clean gutters) */
-.frame-lines {
-  display: none;
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 40;
-}
-@media (min-width: 768px) {
-  .frame-lines {
-    display: block;
-  }
-}
-.frame-line-left {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: clamp(16px, 2.5vw, 36px);
-  width: 1px;
-  background: var(--border);
-  opacity: 0.65;
-}
-.frame-line-right {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  right: clamp(16px, 2.5vw, 36px);
-  width: 1px;
-  background: var(--border);
-  opacity: 0.65;
-}
-
-/* ── Typography Scale ── */
-.display {
-  font-family: var(--font-sans);
-  font-size: clamp(2.4rem, 8.5vw, 7.5rem);
-  font-weight: 850;
-  letter-spacing: -0.04em;
-  line-height: 0.94;
-  word-break: break-word;
-}
-
-.h2 {
-  font-family: var(--font-sans);
-  font-size: clamp(1.15rem, 2.2vw, 2.2rem);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.35;
-  color: var(--ink-secondary);
-}
-
-.lead {
-  font-size: clamp(0.95rem, 1.3vw, 1.25rem);
-  font-weight: 400;
-  line-height: 1.6;
-  color: var(--ink-secondary);
-}
-
-/* Monospace Technical Notes */
-.note {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--ink-secondary);
-}
-
-.note--ink {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.note--accent {
-  color: var(--accent);
-}
-
-/* ── Tagged Horizontal Divider Rule ── */
-.hd-rule {
-  position: relative;
-  width: 100%;
-  height: 1px;
-  background: var(--border);
-  margin: clamp(2rem, 5vw, 3.5rem) 0;
-  display: flex;
-  align-items: center;
-}
-
-.hd-rule__tag {
-  position: absolute;
-  left: 0;
-  top: -9px;
-  padding: 2px 8px;
-  background: var(--bg);
+/* ── Bento Card Surface ── */
+.bento-card {
+  background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 4px;
-  font-family: var(--font-mono);
-  font-size: clamp(0.58rem, 1vw, 0.65rem);
-  letter-spacing: 0.1em;
-  color: var(--ink-secondary);
-  max-width: 90%;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  border-radius: 1rem;
+  transition: border-color 0.25s var(--ease-out), background-color 0.25s var(--ease-out), transform 0.25s var(--ease-out);
 }
 
-/* ── Modernist Buttons (Prisma Pill Style) ── */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
-  padding: 0.5rem 1.25rem;
-  min-height: 44px;
-  border-radius: 9999px;
-  background: var(--ink);
-  color: #070708;
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  border: 1px solid transparent;
-  transition: all 0.25s var(--ease-out);
-  cursor: pointer;
-  text-decoration: none;
-}
-
-.btn:hover {
-  opacity: 0.95;
-  transform: translateY(-1px);
-  gap: 0.85rem;
-}
-
-.btn--ghost {
-  background: rgba(255, 255, 255, 0.04);
-  color: var(--ink);
-  border: 1px solid var(--border);
-  backdrop-filter: blur(8px);
-}
-
-.btn--ghost:hover {
-  background: rgba(225, 224, 204, 0.1);
-  border-color: rgba(225, 224, 204, 0.3);
-  color: #ffffff;
-}
-
-.btn--accent {
-  background: var(--accent);
-  color: var(--accent-ink);
-}
-
-/* ── Prisma Glassmorphic Card ── */
-.prisma-card {
-  background: rgba(18, 18, 20, 0.6);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(225, 224, 204, 0.1);
-  border-radius: 1.5rem;
-  transition: all 0.3s var(--ease-out);
-}
-
-.prisma-card:hover {
-  border-color: rgba(225, 224, 204, 0.25);
-  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
-}
-
-/* ── Monogram SVG Plotting Animation ── */
-.monogram {
-  width: auto;
-  height: 1.2em;
-  display: inline-block;
-  overflow: visible;
-}
-
-.monogram path {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 4px;
-  stroke-linecap: square;
-  stroke-linejoin: miter;
-}
-
-.monogram__dot {
-  fill: var(--accent);
-  transition: fill var(--dur-1) var(--ease-out);
-}
-
-.monogram.is-plotting path {
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-  animation: plot-path 1.2s var(--ease-in-out) forwards;
-}
-
-@keyframes plot-path {
-  to {
-    stroke-dashoffset: 0;
-  }
+.bento-card--interactive:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-hover);
 }
 
 /* ── Selection & Scrollbar ── */
@@ -385,34 +71,16 @@ body {
 ::-webkit-scrollbar {
   width: 6px;
 }
+
 ::-webkit-scrollbar-track {
   background: var(--bg);
 }
+
 ::-webkit-scrollbar-thumb {
-  background: var(--border);
+  background: rgba(255, 255, 255, 0.12);
   border-radius: 3px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--control-line);
+  background: rgba(255, 255, 255, 0.24);
 }
-
-/* ── Blinking Accent Dot ── */
-@keyframes blink-dot {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0;
-  }
-}
-
-.blink-dot {
-  display: inline-block;
-  animation: blink-dot 1.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-/* ── Film Grain Noise Overlay ── */
-.noise-overlay {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.7'/%3E%3C/svg%3E");
-}
-

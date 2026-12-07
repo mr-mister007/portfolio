@@ -1,18 +1,14 @@
 import React, { useEffect, useState, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useTheme } from '../contexts/ThemeContext';
 import {
   Search,
-  Sun,
-  Moon,
-  Palette,
   Copy,
   Check,
   ExternalLink,
   Code2,
-  Server,
+  Briefcase,
   Terminal,
-  Layers,
+  User,
   X,
 } from 'lucide-react';
 
@@ -35,9 +31,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [copied, setCopied] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
-  const { theme, toggleTheme, setAccent } = useTheme();
 
-  // Scroll to section helper
   const scrollTo = (id: string) => {
     onClose();
     setTimeout(() => {
@@ -58,94 +52,50 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
   const commands: CommandItem[] = useMemo(
     () => [
       {
+        id: 'nav-about',
+        category: 'Navigation',
+        title: 'About & Stack',
+        sub: 'Overview, social channels & core technologies',
+        icon: User,
+        action: () => scrollTo('about'),
+      },
+      {
+        id: 'nav-experience',
+        category: 'Navigation',
+        title: 'Experience',
+        sub: 'Quanhack & AWS credentials',
+        icon: Briefcase,
+        action: () => scrollTo('experience'),
+      },
+      {
         id: 'nav-work',
         category: 'Navigation',
-        title: '01 // Production Work',
-        sub: 'Case studies, migrations & pipelines',
+        title: 'Selected Work',
+        sub: 'AKS, Agentic AI, CI/CD & Observability',
         icon: Code2,
         action: () => scrollTo('work'),
       },
       {
-        id: 'nav-services',
-        category: 'Navigation',
-        title: '02 // Services & Capabilities',
-        sub: 'Kubernetes, IaC, CI/CD, Observability',
-        icon: Server,
-        action: () => scrollTo('services'),
-      },
-      {
-        id: 'nav-manifesto',
-        category: 'Navigation',
-        title: '03 // Manifesto & Architecture',
-        sub: 'Telemetry record & toolchain specs',
-        icon: Layers,
-        action: () => scrollTo('about'),
-      },
-      {
         id: 'nav-contact',
         category: 'Navigation',
-        title: '04 // Direct Dispatch',
-        sub: 'Contact terminal & direct channel',
+        title: 'Contact',
+        sub: 'Start a conversation',
         icon: Terminal,
         action: () => scrollTo('contact'),
       },
       {
-        id: 'action-theme',
-        category: 'Appearance',
-        title: theme === 'dark' ? 'Switch to Light Theme' : 'Switch to Dark Theme',
-        sub: 'Toggle blueprint paper / carbon dark mode',
-        icon: theme === 'dark' ? Sun : Moon,
-        action: () => {
-          toggleTheme();
-          onClose();
-        },
-      },
-      {
-        id: 'accent-blue',
-        category: 'Accent Color',
-        title: 'Electric Blue Accent',
-        sub: 'Set primary blueprint tone to #2F5BFF',
-        icon: Palette,
-        action: () => {
-          setAccent('blue');
-          onClose();
-        },
-      },
-      {
-        id: 'accent-lime',
-        category: 'Accent Color',
-        title: 'Acid Lime Accent',
-        sub: 'Set high-visibility telemetry tone to #D4FF00',
-        icon: Palette,
-        action: () => {
-          setAccent('lime');
-          onClose();
-        },
-      },
-      {
-        id: 'accent-orange',
-        category: 'Accent Color',
-        title: 'Ember Orange Accent',
-        sub: 'Set energetic warm tone to #FF5A1F',
-        icon: Palette,
-        action: () => {
-          setAccent('orange');
-          onClose();
-        },
-      },
-      {
         id: 'copy-email',
         category: 'Direct Channels',
-        title: copied ? 'Copied to Clipboard!' : 'Copy Dispatch Email',
+        title: copied ? 'Copied to Clipboard!' : 'Copy Email Address',
         sub: 'hello@aravindmv.com',
         icon: copied ? Check : Copy,
         action: copyEmail,
       },
       {
         id: 'ext-github',
-        category: 'External Repos',
+        category: 'External',
         title: 'Open GitHub Profile',
-        sub: '@mr-mister007 — Open source & infra code',
+        sub: '@mr-mister007',
         icon: ExternalLink,
         action: () => {
           window.open('https://github.com/mr-mister007', '_blank');
@@ -154,9 +104,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
       },
       {
         id: 'ext-linkedin',
-        category: 'External Repos',
+        category: 'External',
         title: 'Open LinkedIn Profile',
-        sub: 'in/aravindmv03 — Professional network',
+        sub: 'in/aravindmv03',
         icon: ExternalLink,
         action: () => {
           window.open('https://linkedin.com/in/aravindmv03', '_blank');
@@ -164,7 +114,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
         },
       },
     ],
-    [theme, copied]
+    [copied]
   );
 
   const filtered = useMemo(() => {
@@ -178,7 +128,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
     );
   }, [commands, query]);
 
-  // Keyboard shortcut listener (Cmd+K / Ctrl+K and Esc)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -186,7 +135,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
         if (isOpen) {
           onClose();
         } else {
-          // Open
           setQuery('');
           setSelectedIndex(0);
         }
@@ -200,15 +148,14 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
-  // Auto-focus on open
   useEffect(() => {
     if (isOpen) {
       setTimeout(() => inputRef.current?.focus(), 50);
     }
   }, [isOpen]);
 
-  // Arrow navigation
   const handleNavKeys = (e: React.KeyboardEvent) => {
+    if (filtered.length === 0) return;
     if (e.key === 'ArrowDown') {
       e.preventDefault();
       setSelectedIndex((prev) => (prev + 1) % filtered.length);
@@ -224,28 +171,25 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-start justify-center pt-14 sm:pt-28 px-3 sm:px-4">
-          {/* Backdrop blur */}
+        <div className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-28 px-3 sm:px-4">
           <motion.div
-            className="fixed inset-0 bg-black/50 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/70 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
           />
 
-          {/* Palette Dialog */}
           <motion.div
-            className="relative w-full max-w-xl bg-[var(--bg-raised)] border border-[var(--border)] rounded-xl sm:rounded-2xl shadow-2xl overflow-hidden z-10 flex flex-col text-[var(--ink)] max-h-[82vh] sm:max-h-[520px]"
+            className="relative w-full max-w-lg bg-[#111113] border border-white/15 rounded-2xl shadow-2xl overflow-hidden z-10 flex flex-col text-white max-h-[82vh]"
             initial={{ opacity: 0, scale: 0.96, y: -10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: -10 }}
             transition={{ duration: 0.18, ease: 'easeOut' }}
             onKeyDown={handleNavKeys}
           >
-            {/* Search Input Bar */}
-            <div className="flex items-center gap-2.5 sm:gap-3 px-4 sm:px-5 py-3 sm:py-4 border-b border-[var(--border)] bg-[var(--bg)]">
-              <Search className="w-4 h-4 text-[var(--ink-muted)] shrink-0" />
+            <div className="flex items-center gap-3 px-4 py-3.5 border-b border-white/[0.08] bg-[#0a0a0b]">
+              <Search className="w-4 h-4 text-zinc-500 shrink-0" />
               <input
                 ref={inputRef}
                 type="text"
@@ -254,22 +198,22 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
                   setQuery(e.target.value);
                   setSelectedIndex(0);
                 }}
-                placeholder="Type a command or jump to section..."
-                className="w-full bg-transparent text-sm font-sans focus:outline-none placeholder:text-[var(--ink-muted)] text-[var(--ink)]"
+                placeholder="Jump to section or action..."
+                className="w-full bg-transparent text-sm focus:outline-none placeholder:text-zinc-500 text-white"
               />
               <button
+                type="button"
                 onClick={onClose}
-                className="p-1 rounded-md text-[var(--ink-muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-hover)] transition-colors"
+                className="p-1 rounded-md text-zinc-500 hover:text-white cursor-pointer"
                 aria-label="Close"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            {/* Results List */}
-            <div className="max-h-[380px] overflow-y-auto p-2 space-y-1">
+            <div className="overflow-y-auto p-2 space-y-1">
               {filtered.length === 0 ? (
-                <div className="py-8 text-center text-xs font-mono text-[var(--ink-muted)]">
+                <div className="py-8 text-center text-xs font-mono text-zinc-500">
                   No commands match &ldquo;{query}&rdquo;
                 </div>
               ) : (
@@ -278,21 +222,22 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
                   const isSelected = idx === selectedIndex;
                   return (
                     <button
+                      type="button"
                       key={cmd.id}
                       onClick={cmd.action}
                       onMouseEnter={() => setSelectedIndex(idx)}
-                      className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left transition-all text-xs ${
+                      className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left transition-all text-xs cursor-pointer ${
                         isSelected
-                          ? 'bg-[var(--ink)] text-[var(--bg)]'
-                          : 'text-[var(--ink)] hover:bg-[var(--surface-subtle)]'
+                          ? 'bg-[#22c55e] text-[#050505]'
+                          : 'text-zinc-200 hover:bg-white/[0.04]'
                       }`}
                     >
                       <div className="flex items-center gap-3">
                         <div
                           className={`p-1.5 rounded-lg ${
                             isSelected
-                              ? 'bg-[var(--bg)] text-[var(--ink)]'
-                              : 'bg-[var(--surface-subtle)] border border-[var(--border)] text-[var(--ink)]'
+                              ? 'bg-black/15 text-[#050505]'
+                              : 'bg-white/[0.05] border border-white/[0.08] text-zinc-300'
                           }`}
                         >
                           <Icon className="w-3.5 h-3.5" />
@@ -301,8 +246,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
                           <div className="font-semibold">{cmd.title}</div>
                           {cmd.sub && (
                             <div
-                              className={`text-[11px] font-mono opacity-80 ${
-                                isSelected ? 'opacity-80' : 'text-[var(--ink-muted)]'
+                              className={`text-[11px] font-mono ${
+                                isSelected ? 'text-black/75' : 'text-zinc-500'
                               }`}
                             >
                               {cmd.sub}
@@ -311,8 +256,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
                         </div>
                       </div>
                       <span
-                        className={`text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded ${
-                          isSelected ? 'opacity-80 font-semibold' : 'text-[var(--ink-muted)]'
+                        className={`text-[10px] font-mono uppercase tracking-wider ${
+                          isSelected ? 'text-black/75 font-semibold' : 'text-zinc-500'
                         }`}
                       >
                         {cmd.category}
@@ -323,14 +268,13 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
               )}
             </div>
 
-            {/* Footer Navigation Help */}
-            <div className="px-5 py-2.5 bg-[var(--bg)] border-t border-[var(--border)] flex items-center justify-between text-[11px] font-mono text-[var(--ink-muted)]">
+            <div className="px-4 py-2.5 bg-[#0a0a0b] border-t border-white/[0.08] flex items-center justify-between text-[11px] font-mono text-zinc-500">
               <div className="flex items-center gap-3">
                 <span>↑↓ Navigate</span>
                 <span>↵ Select</span>
                 <span>ESC Close</span>
               </div>
-              <span className="text-[var(--accent)] font-semibold">⌘K Dispatch</span>
+              <span className="text-[#4ade80] font-semibold">⌘K</span>
             </div>
           </motion.div>
         </div>

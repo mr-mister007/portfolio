@@ -1,106 +1,82 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
-const stats = [
-  { value: '100+', label: 'CI/CD Pipelines' },
-  { value: '100+', label: 'Containers Deployed' },
-  { value: '3 Clouds', label: 'AWS, Azure & GCP' },
-  { value: 'AWS CCP', label: 'Certified Practitioner' },
-];
-
-const skills = [
-  { group: 'Cloud & Kubernetes', list: 'Azure AKS, AWS EKS, GCP, Docker, Helm, Istio' },
-  { group: 'CI/CD & GitOps', list: 'GitHub Actions, Terraform, ArgoCD, Canary & Rolling Rollouts' },
-  { group: 'DevSecOps & Observability', list: 'Trivy, Cosign, OIDC, Prometheus, Grafana, OpenTelemetry' },
-  { group: 'Software & AI Engineering', list: 'Python, FastAPI, Go, LangChain, pgvector, MCP Tools, PostgreSQL, Redis' },
+const experiences = [
+  {
+    role: 'Software Engineer & DevOps',
+    company: 'Quanhack · Kochi, Kerala',
+    period: '2024 — Present',
+    summary:
+      'Responsible for architecting multi-cloud infrastructure, automating CI/CD delivery pipelines, and engineering production AI systems across Azure, AWS, and GCP.',
+    highlights: [
+      'Managed and scaled production workloads on Azure Kubernetes Service (AKS) with zero-downtime rolling and canary deployments.',
+      'Built and maintained 100+ automated GitHub Actions CI/CD pipelines and containerized 100+ production services across AWS, Azure, and GCP.',
+      'Engineered end-to-end AI applications integrating LLM orchestration, RAG pipelines, pgvector retrieval, and FastAPI backend microservices.',
+      'Provisioned reproducible Terraform infrastructure, Trivy vulnerability scanning, and centralized Prometheus, Grafana, and OpenTelemetry monitoring.',
+    ],
+  },
+  {
+    role: 'Cloud Platforms, AI & Credentials',
+    company: 'AWS Certified Cloud Practitioner · Multi-Cloud & Backend',
+    period: 'Verified',
+    summary:
+      'Full-lifecycle systems engineering bridging scalable backend APIs, applied LLM tooling, and declarative cloud infrastructure.',
+    highlights: [
+      'AWS Certified Cloud Practitioner with production proficiency across AWS (EKS, EC2, S3, IAM), Azure (AKS), and GCP.',
+      'Designed high-concurrency backend APIs and streaming services with Python, FastAPI, Go, PostgreSQL, Redis, and Apache Kafka.',
+      'Implemented GitOps continuous delivery loops via ArgoCD, Cosign artifact signing, OIDC workload identity, and Helm chart management.',
+    ],
+  },
 ];
 
 export const AboutSection: React.FC = () => {
   return (
-    <section id="about" className="relative w-full scroll-mt-28">
-      {/* Minimal Header */}
-      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-6 border-b border-[var(--border)] mb-8">
-        <div>
-          <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent)] block mb-1.5">
-            03 / Background
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-[var(--ink)]">
-            Experience &amp; Philosophy
-          </h2>
-        </div>
-        <span className="text-xs font-mono text-[var(--ink-muted)]">
-          Track Record
-        </span>
+    <section id="experience" className="w-full scroll-mt-24">
+      <div className="mb-5">
+        <h2 className="text-xl sm:text-2xl font-semibold text-white tracking-tight">
+          Experience
+        </h2>
       </div>
 
-      {/* Editorial Narrative */}
-      <div className="max-w-3xl mb-12">
-        <p className="text-base sm:text-lg text-[var(--ink-secondary)] leading-relaxed font-sans mb-6">
-          Software Engineer and DevOps practitioner focused on building cloud infrastructure, CI/CD automation, and production AI applications across AWS, Azure, and GCP. Specializing in zero-downtime AKS operations, automated developer platforms, and agentic LLM workflows.
-        </p>
-
-        {/* Minimal Understated Metrics */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-6 border-t border-[var(--border)]">
-          {stats.map((s, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.3, delay: idx * 0.05 }}
-            >
-              <div className="text-xl sm:text-2xl font-mono font-semibold text-[var(--ink)]">
-                {s.value}
+      <div className="space-y-4">
+        {experiences.map((exp, idx) => (
+          <motion.article
+            key={exp.role}
+            className="bento-card p-6 sm:p-8"
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 0.4, delay: idx * 0.08 }}
+          >
+            {/* Header Row */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 className="text-base sm:text-lg font-semibold text-white tracking-tight">
+                  {exp.role}
+                </h3>
+                <span className="text-xs font-medium text-[#4ade80] block mt-0.5">
+                  {exp.company}
+                </span>
               </div>
-              <div className="text-xs font-mono text-[var(--ink-muted)] mt-0.5">
-                {s.label}
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
 
-      {/* Work Experience Timeline */}
-      <div className="pt-10 border-t border-[var(--border)] mb-12">
-        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-4">
-          <div>
-            <h3 className="text-base sm:text-lg font-medium text-[var(--ink)]">
-              Software Engineer &amp; DevOps — Quanhack
-            </h3>
-            <span className="text-xs font-mono text-[var(--accent)]">
-              Production Workloads &amp; Platform Engineering
-            </span>
-          </div>
-          <span className="text-xs font-mono text-[var(--ink-muted)]">
-            2024 – Present · Kochi, Kerala
-          </span>
-        </div>
-
-        <ul className="space-y-2 text-sm text-[var(--ink-secondary)] font-sans leading-relaxed list-disc pl-4 max-w-3xl">
-          <li>Managed and scaled production workloads on Azure Kubernetes Service (AKS) with zero-downtime rolling and canary deployments.</li>
-          <li>Built and maintained 100+ automated GitHub Actions CI/CD pipelines and containerized 100+ production services across AWS, Azure, and GCP.</li>
-          <li>Developed end-to-end AI applications integrating LLM orchestration, RAG pipelines, and FastAPI backend microservices.</li>
-          <li>Provisioned reproducible Terraform infrastructure, Trivy container security scanning, and centralized Prometheus, Grafana, and OpenTelemetry monitoring.</li>
-        </ul>
-      </div>
-
-      {/* Verified Stack List */}
-      <div className="pt-10 border-t border-[var(--border)]">
-        <div className="text-xs font-mono uppercase tracking-widest text-[var(--accent)] mb-4">
-          Production Toolchain
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-y-4 gap-x-12 text-sm">
-          {skills.map((sk, idx) => (
-            <div key={idx} className="space-y-1">
-              <span className="text-xs font-mono text-[var(--ink)] font-semibold block">
-                {sk.group}
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#18181b] border border-white/[0.08] text-[11px] font-mono text-zinc-400 w-fit shrink-0">
+                {exp.period}
               </span>
-              <p className="text-xs font-mono text-[var(--ink-muted)] leading-relaxed">
-                {sk.list}
-              </p>
             </div>
-          ))}
-        </div>
+
+            {/* Intro */}
+            <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-4">
+              {exp.summary}
+            </p>
+
+            {/* Bullet Points */}
+            <ul className="space-y-2 text-xs sm:text-sm text-zinc-400 leading-relaxed list-disc pl-4 marker:text-zinc-600">
+              {exp.highlights.map((item, hIdx) => (
+                <li key={hIdx}>{item}</li>
+              ))}
+            </ul>
+          </motion.article>
+        ))}
       </div>
     </section>
   );
